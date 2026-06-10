@@ -520,7 +520,7 @@ def slide9_team(c):
     disclosures = [
         ("GitHub Copilot", "Code completion, docstring generation, boilerplate acceleration during development"),
         ("Claude (Anthropic)", "Architecture design brainstorming, code review, documentation assistance"),
-        ("OpenAI GPT-4o-mini", "Production AI runtime — powers all 4 agents in the live application"),
+        ("Azure OpenAI GPT-4o-mini", "Production AI runtime — powers all 4 agents in the live application"),
     ]
     for i, (tool, usage) in enumerate(disclosures):
         c.setFont("Helvetica-Bold", 9); c.setFillColor(WHITE)

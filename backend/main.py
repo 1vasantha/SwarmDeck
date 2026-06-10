@@ -14,7 +14,7 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
-from openai import OpenAI
+from openai import AzureOpenAI
 import uvicorn
 from pathlib import Path
 from dotenv import load_dotenv
@@ -42,7 +42,11 @@ templates = Jinja2Templates(
     directory=str(BASE_DIR.parent / "frontend" / "templates")
 )
 # OpenAI client
-client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
+client = AzureOpenAI(
+    api_key=os.getenv("AZURE_OPENAI_API_KEY"),
+    azure_endpoint=os.getenv("AZURE_OPENAI_ENDPOINT"),
+    api_version="2024-02-01"
+)
 
 # ─── Agent Definitions ────────────────────────────────────────────────────────
 
@@ -130,7 +134,7 @@ async def run_agent(agent_id: str, messages: list) -> tuple[str, float]:
     start = time.time()
     
     response = client.chat.completions.create(
-        model="gpt-4o-mini",
+        model=os.getenv("AZURE_OPENAI_DEPLOYMENT"),
         messages=[
             {"role": "system", "content": agent["system_prompt"]},
             *messages
